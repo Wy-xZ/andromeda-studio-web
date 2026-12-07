@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proton v1.0</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="proton" data-font="coolvetica" data-surface="glass">
+<div class="stardust-layer" aria-hidden="true"></div>
+<div class="ambient-blobs" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+</div>
+
+<div class="app-shell" id="appShell">
+    <!-- Proton Atomic Navigation Rail (Focused 3D Camera, Space 3D & VFX Architecture) -->
+    <aside class="rail">
+        <div class="brand-mark" data-tip="Proton v1.0 — Andromeda Studio" data-i18n-tip="tip_brand">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <ellipse class="proton-orbit-ring" cx="12" cy="12" rx="10" ry="4.2" transform="rotate(32 12 12)"></ellipse>
+                <ellipse class="proton-orbit-ring" cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-32 12 12)"></ellipse>
+                <ellipse cx="12" cy="12" rx="4.2" ry="10"></ellipse>
+                <circle cx="12" cy="12" r="2.3" fill="currentColor"></circle>
+            </svg>
+            <span class="brand-title">PROTON</span>
+        </div>
+
+        <button class="rail-btn" data-panel="workspace" data-tip="Custom modular Workspace" data-i18n-tip="tip_nav_workspace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span class="rail-label" data-i18n="nav_workspace">Workspace</span></button>
+        <button class="rail-btn active" data-panel="camera" data-tip="Camera & 3D Rig controls" data-i18n-tip="tip_nav_camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M23 7l-7 5 7 5V7z"></path><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg><span class="rail-label" data-i18n="nav_camera">Camera</span></button>
+        <button class="rail-btn" data-panel="focus" data-tip="Focus (POI), Auto-Frame, Rack Focus & Tour" data-i18n-tip="tip_nav_focus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"></circle><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path></svg><span class="rail-label" data-i18n="nav_focus">Focus</span></button>
+        <button class="rail-btn" data-panel="space" data-tip="Space 3D, Groups, Layouts & Layers" data-i18n-tip="tip_nav_space"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg><span class="rail-label" data-i18n="nav_space">Space 3D</span></button>
+        <button class="rail-btn" data-panel="stage" data-tip="VFX, 3D Lighting & Compositing Studio" data-i18n-tip="tip_nav_vfx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><span class="rail-label" data-i18n="nav_vfx">VFX Studio</span></button>
+        <button class="rail-btn" data-panel="presets" data-tip="24+ Cinematic Camera Presets" data-i18n-tip="tip_nav_presets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"></path></svg><span class="rail-label" data-i18n="nav_presets">Presets</span></button>
+
+        <div class="rail-spacer"></div>
+
+        <button class="rail-btn update-alert-btn" id="updateAlertBtn" style="display:none;" data-tip="New update available! Click to download from Gumroad Library" data-i18n-tip="tip_update_alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg><span class="update-dot" aria-hidden="true"></span><span class="rail-label" data-i18n="nav_update">Update</span></button>
+        <button class="rail-btn" data-panel="profile" data-tip="Your Profile & License" data-i18n-tip="tip_nav_profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span class="rail-label" data-i18n="nav_profile">Profile</span></button>
+        <button class="rail-btn" data-panel="settings" data-tip="Settings, Themes, Language & About Proton" data-i18n-tip="tip_nav_settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path></svg><span class="rail-label" data-i18n="nav_settings">Settings</span></button>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+        <div class="scene-tabs-bar" id="sceneTabsBar"></div>
+
+        <!-- Contextual 3D Viewport (visible on 3D tabs: camera, focus, space, presets, workspace) -->
+        <section class="viewport-section" id="viewportSection">
+            <div class="canvas-wrap">
+                <canvas id="viewport3d"></canvas>
+
+                <div class="hud-top-left">
+                    <button class="hud-btn active" data-view="3D" data-tip="Free 3D Orbit View" data-i18n-tip="tip_view_3d">3D</button>
+                    <button class="hud-btn" data-view="POV" data-tip="Active Camera 1:1 View + Live DOF" data-i18n-tip="tip_view_pov">POV</button>
+                    <button class="hud-btn" data-view="TOP" data-tip="Top Orthographic View" data-i18n-tip="tip_view_top">TOP</button>
+                    <button class="hud-btn" data-view="SIDE" data-tip="Side Orthographic View" data-i18n-tip="tip_view_side">SIDE</button>
+                </div>
+
+                <div class="hud-top-right">
+                    <span class="hud-badge" id="selectionBadge"></span>
+                    <button class="hud-chip active" id="toolOrbitBtn" data-tip="Orbit / Pan 3D viewport" data-i18n-tip="tip_tool_orbit"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8"></path></svg></button>
+                    <button class="hud-chip" id="toolSelectBtn" data-tip="Box Multi-Select layers or keyframes" data-i18n-tip="tip_tool_select"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="4 3"></rect></svg></button>
+                    <button class="hud-chip" id="fitSceneBtn" data-tip="Fit entire 3D scene in view" data-i18n-tip="tip_fit_scene"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></button>
+                    <button class="hud-chip" id="resetViewBtn" data-tip="Reset viewport camera angle" data-i18n-tip="tip_reset_view"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg></button>
+                </div>
+
+                <div class="hud-telemetry" id="hudTelemetry">
+                    <div class="tele-group">
+                        <span class="tele-item"><span class="tele-k">CAM</span><span class="tele-v" id="telePos">0, 0, -2667</span></span>
+                        <span class="tele-item"><span class="tele-k">LENS</span><span class="tele-v" id="teleLens">50mm</span></span>
+                        <span class="tele-item"><span class="tele-k">FOCUS</span><span class="tele-v" id="teleFocus">2667px</span></span>
+                    </div>
+                    <div class="tele-group">
+                        <span class="tele-item"><span class="tele-k">LYR</span><span class="tele-v" id="teleLayers">0</span></span>
+                        <span class="tele-pill" id="teleDofPill" data-tip="Toggle Depth of Field (DOF)" data-i18n-tip="tip_toggle_dof">DOF ON</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-bar">
+                <div class="transport-group">
+                    <button class="play-btn secondary" id="stopBtn" data-tip="Return to start (0.00s)" data-i18n-tip="tip_stop"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="3" height="14"></rect><polygon points="19 5 9 12 19 19 19 5"></polygon></svg></button>
+                    <button class="play-btn" id="playBtn" data-tip="Play / Pause 3D preview & video layers" data-i18n-tip="tip_play"><svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"></polygon></svg></button>
+                </div>
+                <div class="scrubber-wrap" id="scrubberWrap" data-tip="Drag to scrub preview time" data-i18n-tip="tip_scrubber">
+                    <div class="scrubber-track">
+                        <div class="scrubber-fill" id="scrubberFill"></div>
+                        <div class="scrubber-ticks" id="scrubberTicks"></div>
+                        <div class="scrubber-thumb" id="scrubberThumb"></div>
+                    </div>
+                    <input type="range" id="timelineSlider" min="0" max="5" step="0.01" value="0" />
+                </div>
+                <span class="time-readout" id="timeReadout">0.00s / 0.00s</span>
+            </div>
+        </section>
+
+        <div class="splitter" id="splitter"></div>
+
+        <section class="inspector">
+            <!-- ================= 0. 100% MODIFIABLE WORKSPACE ================= -->
+            <div class="panel-view" id="panel-workspace">
+                <div class="panel-header">
+                    <div class="panel-title" data-i18n="hdr_workspace">My Workspace</div>
+                    <div style="display:flex; gap:5px;">
+                        <button class="btn btn-sm btn-pill" id="wsTogglePickerBtn" data-tip="Add or remove cards in Workspace" data-i18n-tip="tip_ws_modules"><span data-i18n="btn_modules">+ Modules</span></button>
+                        <button class="icon-btn" id="wsAddProfileBtn" data-tip="Save current layout as a new Workspace profile" data-i18n-tip="tip_ws_save_profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline></svg></button>
+                        <button class="icon-btn" id="wsLayoutColsBtn" data-tip="Switch between 1, 2 or 3 columns" data-i18n-tip="tip_ws_cols"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="5" height="18" rx="1"></rect><rect x="9.5" y="3" width="5" height="18" rx="1"></rect><rect x="16" y="3" width="5" height="18" rx="1"></rect></svg></button>
+                    </div>
+                </div>
+                <div class="ws-profiles-bar" id="wsProfilesBar"></div>
+                <div class="widget-picker" id="wsWidgetPicker" style="display:none;"></div>
+                <div class="workspace-grid" id="workspaceContainer"></div>
+            </div>
+
+            <!-- ================= 1. CAMERA & 3D RIG ================= -->
+            <div class="panel-view active" id="panel-camera">
+                <div class="panel-header">
+                    <div class="panel-title" data-i18n="hdr_camera">Camera &amp; 3D Rig</div>
+                </div>
+
+                <div class="bento-fluid">
+                    <!-- Multi-Camera Manager (span 6) — Add Camera button now INSIDE Cameras section -->
+                    <div class="card b-6" data-widget-id="w-multicam" data-widget-title="Cameras" data-i18n-widget="wt_multicam" data-home="panel-camera">
+                        <div class="card-title">
+                            <span data-i18n="lbl_cameras">Cameras</span>
+                            <div class="card-actions">
+                                <button class="icon-btn primary" id="addCameraBtn" data-tip="Add new camera" data-i18n-tip="tip_add_cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
+                                <button class="icon-btn ghost" id="renameCamBtn" data-tip="Rename active camera" data-i18n-tip="tip_rename_cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></button>
+                                <button class="icon-btn ghost" id="dupCamBtn" data-tip="Duplicate active camera" data-i18n-tip="tip_dup_cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+                                <button class="icon-btn ghost" id="delCamBtn" data-tip="Delete active camera" data-i18n-tip="tip_del_cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg></button>
+                            </div>
+                        </div>
+                        <div class="cam-strip" id="cameraStrip"></div>
+                        <div class="grid-2">
+                            <label class="toggle" data-tip="Include this camera when applying to AE" data-i18n-tip="tip_cam_active"><input type="checkbox" id="camEnabledToggle" checked /><span class="toggle-track"></span><span data-i18n="tgl_active">Active</span></label>
+                            <label class="toggle" data-tip="Automatically sequence multiple cameras end-to-end" data-i18n-tip="tip_cam_cuts"><input type="checkbox" id="sequenceMultiCamToggle" /><span class="toggle-track"></span><span data-i18n="tgl_auto_cuts">Auto Cuts</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Rig Engine (span 6) -->
+                    <div class="card b-6" data-widget-id="w-rig" data-widget-title="Rig Engine" data-i18n-widget="wt_rig" data-home="panel-camera">
+                        <div class="card-title"><span data-i18n="lbl_rig_engine">Rig Engine</span></div>
+                        <div class="grid-2" style="margin-bottom: 6px;">
+                            <div class="segmented">
+                                <button class="seg-btn active" data-rigmode="overlapping" data-tip="Dual-Rig Overlapping Nulls for organic motion" data-i18n-tip="tip_rig_nulls" data-i18n="btn_nulls">Nulls</button>
+                                <button class="seg-btn" data-rigmode="direct" data-tip="Animate directly on the AE Camera layer" data-i18n-tip="tip_rig_direct" data-i18n="btn_direct">Direct</button>
+                            </div>
+                            <div class="segmented">
+                                <button class="seg-btn active" data-animengine="keyframes" data-tip="Generate native AE keyframes" data-i18n-tip="tip_engine_keys" data-i18n="btn_keys">Keys</button>
+                                <button class="seg-btn" data-animengine="expressions" data-tip="Generate procedural AE expressions" data-i18n-tip="tip_engine_expr" data-i18n="btn_expr">Expr</button>
+                            </div>
+                        </div>
+                        <div class="grid-2" style="margin-bottom: 7px;">
+                            <div id="overlapRow"><div class="scrub-wrap" data-tip="Null Overlap (%) — Double-click to reset" data-i18n-tip="tip_rig_overlap"><span class="scrub-tag">OV</span><input type="number" class="scrub-input" id="rigOverlap" value="45" data-default="45" data-step="1" data-min="0" data-max="85" /><span class="scrub-unit">%</span></div></div>
+                            <div><div class="scrub-wrap" data-tip="Base Lens Focal Length (mm) — Double-click to reset" data-i18n-tip="tip_rig_focal"><span class="scrub-tag">MM</span><input type="number" class="scrub-input" id="rigFocal" value="50" data-default="50" data-step="1" data-min="10" data-max="400" /><span class="scrub-unit">m</span></div></div>
+                        </div>
+                        <div class="grid-2">
+                            <label class="toggle" data-tip="Replace previous Proton camera rig in AE" data-i18n-tip="tip_rig_replace"><input type="checkbox" id="rigReplacePrev" checked /><span class="toggle-track"></span><span data-i18n="tgl_replace">Replace</span></label>
+                            <label class="toggle" data-tip="Hide helper nulls with Shy switch in AE" data-i18n-tip="tip_rig_shy"><input type="checkbox" id="rigShyNulls" checked /><span class="toggle-track"></span><span data-i18n="tgl_shy_nulls">Shy Nulls</span></label>
+                            <label class="toggle" data-tip="Start animation at current AE playhead time" data-i18n-tip="tip_rig_playhead"><input type="checkbox" id="rigStartPlayhead" /><span class="toggle-track"></span><span data-i18n="tgl_playhead">Playhead</span></label>
+                            <label class="toggle" data-tip="Enable Depth of Field (DOF) on camera" data-i18n-tip="tip_rig_dof"><input type="checkbox" id="rigDofEnabled" checked /><span class="toggle-track"></span><span data-i18n="tgl_dof">DOF</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Cinema Lenses & Path Tools (span 12) -->
+                    <div class="card b-12" data-widget-id="w-cam-tools" data-widget-title="Cinema Lenses & Tools" data-i18n-widget="wt_cam_tools" data-home="panel-camera">
+                        <div class="card-title"><span data-i18n="lbl_cinema_lenses">Cinema Lenses &amp; Path Utilities</span></div>
+                        <div class="pill-strip" style="margin-bottom:8px;">
+                            <button class="mini-pill" data-lens="18" data-tip="Set camera focal length to this cinema lens" data-i18n-tip="tip_lens">18mm</button>
+                            <button class="mini-pill" data-lens="24" data-tip="Set camera focal length to this cinema lens" data-i18n-tip="tip_lens">24mm</button>
+                            <button class="mini-pill" data-lens="35" data-tip="Set camera focal length to this cinema lens" data-i18n-tip="tip_lens">35mm</button>
+                            <button class="mini-pill active" data-lens="50" data-tip="Set camera focal length to this cinema lens" data-i18n-tip="tip_lens">50mm</button>
+                            <button class="mini-pill" data-lens="85" data-tip="Set camera focal length to this cinema lens" data-i18n-tip="tip_lens">85mm</button>
+                            <button class="mini-pill" data-lens="135" data-tip="Set camera focal length to this cinema lens" data-i18n-tip="tip_lens">135mm</button>
+                        </div>
+                        <div class="icon-toolbar">
+                            <button class="btn btn-sm btn-pill" id="camReversePathBtn" data-tip="Reverse camera keyframe order" data-i18n-tip="tip_cam_reverse" data-i18n="btn_reverse_path">Reverse Path</button>
+                            <button class="btn btn-sm btn-pill" id="camMirrorXBtn" data-tip="Mirror camera path horizontally (X)" data-i18n-tip="tip_cam_mirror" data-i18n="btn_mirror_x">Mirror X</button>
+                            <button class="btn btn-sm btn-pill" id="camResetFlatBtn" data-tip="Reset camera to clean frontal 1:1 frame" data-i18n-tip="tip_cam_reset" data-i18n="btn_reset_neutral">Reset Neutral</button>
+                            <button class="btn btn-sm btn-cyan btn-pill" id="aeBakeCamBtn" data-tip="Bake Proton camera rig to standalone AE keyframes" data-i18n-tip="tip_cam_bake" data-i18n="btn_bake_rig">Bake Rig</button>
+                            <button class="btn btn-sm btn-pill" id="aeShakeCtrlBtn" data-tip="Create dedicated Ptn Shake Controller Null with sliders in AE" data-i18n-tip="tip_cam_shake_ctrl" data-i18n="btn_shake_ctrl">+ Shake Ctrl</button>
+                        </div>
+                    </div>
+
+                    <!-- Keyframes + Curve Editor (span 12) -->
+                    <div class="card b-12" data-widget-id="w-keyframes" data-widget-title="Keyframes & Curves" data-i18n-widget="wt_keyframes" data-home="panel-camera">
+                        <div class="card-title">
+                            <span data-i18n="lbl_keyframes">Keyframes</span>
+                            <div class="card-actions">
+                                <button class="icon-btn primary" id="addKfBtn" data-tip="Add new keyframe" data-i18n-tip="tip_add_kf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
+                                <button class="icon-btn" id="dupKfBtn" data-tip="Duplicate selected keyframe" data-i18n-tip="tip_dup_kf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+                                <button class="icon-btn danger" id="delKfBtn" data-tip="Delete selected keyframe" data-i18n-tip="tip_del_kf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg></button>
+                            </div>
+                        </div>
+                        <div class="item-list" id="kfList"></div>
+
+                        <div id="kfInspector" style="margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--border); display:none;">
+                            <div class="card-title">
+                                <span id="kfInspectorTitle" data-i18n="lbl_keyframe">Keyframe</span>
+                                <div class="segmented" style="width: 140px;">
+                                    <button class="seg-btn active" data-gizmotarget="pos" data-tip="Move Camera Position with 3D Gizmo" data-i18n-tip="tip_gizmo_pos">Pos</button>
+                                    <button class="seg-btn" data-gizmotarget="poi" data-tip="Move Point of Interest (POI) with 3D Gizmo" data-i18n-tip="tip_gizmo_poi">POI</button>
+                                </div>
+                            </div>
+                            <div class="grid-3" style="margin-bottom: 5px;">
+                                <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-x">PX</span><input type="number" class="scrub-input" id="kfPosX" data-default="0" data-step="10" /></div>
+                                <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-y">PY</span><input type="number" class="scrub-input" id="kfPosY" data-default="0" data-step="10" /></div>
+                                <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-z">PZ</span><input type="number" class="scrub-input" id="kfPosZ" data-default="-2667" data-step="20" /></div>
+                            </div>
+                            <div class="grid-3" style="margin-bottom: 5px;">
+                                <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">FX</span><input type="number" class="scrub-input" id="kfPoiX" data-default="0" data-step="10" /></div>
+                                <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">FY</span><input type="number" class="scrub-input" id="kfPoiY" data-default="0" data-step="10" /></div>
+                                <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">FZ</span><input type="number" class="scrub-input" id="kfPoiZ" data-default="0" data-step="20" /></div>
+                            </div>
+                            <div class="grid-3" style="margin-bottom: 5px;">
+                                <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-x">RX</span><input type="number" class="scrub-input" id="kfRotX" data-default="0" data-step="0.5" /><span class="scrub-unit">°</span></div>
+                                <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-y">RY</span><input type="number" class="scrub-input" id="kfRotY" data-default="0" data-step="0.5" /><span class="scrub-unit">°</span></div>
+                                <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-z">RZ</span><input type="number" class="scrub-input" id="kfRoll" data-default="0" data-step="0.5" /><span class="scrub-unit">°</span></div>
+                            </div>
+                            <div class="grid-3">
+                                <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">T</span><input type="number" class="scrub-input" id="kfDur" data-default="2" data-step="0.1" data-min="0.1" /><span class="scrub-unit">s</span></div>
+                                <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">E</span><input type="number" class="scrub-input" id="kfEase" data-default="82" data-step="1" data-min="1" data-max="100" /><span class="scrub-unit">%</span></div>
+                                <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">F</span><input type="number" class="scrub-input" id="kfFocal" data-default="50" data-step="1" data-min="10" /><span class="scrub-unit">m</span></div>
+                            </div>
+                            <div class="curve-box">
+                                <div class="curve-header">
+                                    <span style="font-size:9px; color:var(--text-3); font-weight:600;" data-i18n="lbl_curve">CURVE</span>
+                                    <div class="curve-presets">
+                                        <button class="curve-pill" data-curvepreset="linear" data-tip="Apply easing curve preset to selected keyframes" data-i18n-tip="tip_curve_preset">Lin</button>
+                                        <button class="curve-pill" data-curvepreset="ease" data-tip="Apply easing curve preset to selected keyframes" data-i18n-tip="tip_curve_preset">Ease</button>
+                                        <button class="curve-pill" data-curvepreset="smooth" data-tip="Apply easing curve preset to selected keyframes" data-i18n-tip="tip_curve_preset">Smooth</button>
+                                        <button class="curve-pill" data-curvepreset="expoOut" data-tip="Apply easing curve preset to selected keyframes" data-i18n-tip="tip_curve_preset">Expo</button>
+                                        <button class="curve-pill" data-curvepreset="snappy" data-tip="Apply easing curve preset to selected keyframes" data-i18n-tip="tip_curve_preset">Snap</button>
+                                    </div>
+                                </div>
+                                <canvas id="curveCanvas" data-tip="Drag handles to shape curve • Double-click to reset" data-i18n-tip="tip_curve_canvas"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Optics & Handheld Shake (span 12) -->
+                    <div class="card b-12" data-widget-id="w-optics" data-widget-title="Optics & Shake" data-i18n-widget="wt_optics" data-home="panel-camera">
+                        <div class="card-title"><span data-i18n="lbl_optics_shake">Optics, DOF &amp; Shake</span></div>
+                        <div class="grid-2" style="margin-bottom: 7px;">
+                            <div class="segmented">
+                                <button class="seg-btn active" data-dofmode="auto" data-tip="Auto-focus DOF on camera Point of Interest" data-i18n-tip="tip_dof_auto" data-i18n="btn_auto_dof">Auto-DOF</button>
+                                <button class="seg-btn" data-dofmode="manual" data-tip="Set manual Focus Distance in pixels" data-i18n-tip="tip_dof_manual" data-i18n="btn_manual">Manual</button>
+                            </div>
+                            <label class="toggle" style="justify-content:flex-end;" data-tip="Enable organic handheld camera shake" data-i18n-tip="tip_shake_toggle"><input type="checkbox" id="rigShakeEnabled" /><span class="toggle-track"></span><span data-i18n="tgl_shake">Shake</span></label>
+                        </div>
+                        <div class="grid-3" style="margin-bottom: 6px;">
+                            <div id="dofOffsetRow"><div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">OFF</span><input type="number" class="scrub-input" id="rigFocusOffset" value="0" data-default="0" data-step="15" /></div></div>
+                            <div id="dofManualRow" style="display:none;"><div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">DST</span><input type="number" class="scrub-input" id="rigManualFocus" value="2200" data-default="2200" data-step="25" data-min="10" /></div></div>
+                            <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">AP</span><input type="number" class="scrub-input" id="rigAperture" value="65" data-default="65" data-step="2" data-min="0" /></div>
+                            <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">BL</span><input type="number" class="scrub-input" id="rigBlur" value="85" data-default="85" data-step="2" data-min="0" /></div>
+                        </div>
+                        <div class="grid-2">
+                            <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">AMP</span><input type="number" class="scrub-input" id="rigShakeAmp" value="6" data-default="6" data-step="1" data-min="0" /><span class="scrub-unit">px</span></div>
+                            <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">FRQ</span><input type="number" class="scrub-input" id="rigShakeFreq" value="0.35" data-default="0.35" data-step="0.05" data-min="0.05" /><span class="scrub-unit">Hz</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= 2. FOCUS, RACK FOCUS & TOUR ================= -->
+            <div class="panel-view" id="panel-focus">
+                <div class="panel-header">
+                    <div class="panel-title" data-i18n="hdr_focus">Focus (POI), Rack Focus &amp; Tour</div>
+                    <label class="toggle" data-tip="Preview angle changes live on camera" data-i18n-tip="tip_focus_live"><input type="checkbox" id="focusLivePreview" checked /><span class="toggle-track"></span><span data-i18n="tgl_live">Live</span></label>
+                </div>
+
+                <div class="bento-fluid">
+                    <!-- Quick Layer Focus Picker + Auto-Frame with Target Keyframe Selector (span 12) -->
+                    <div class="card b-12" data-widget-id="w-focus-picker" data-widget-title="Quick Focus & Auto-Frame" data-i18n-widget="wt_focus_picker" data-home="panel-focus">
+                        <div class="card-title">
+                            <span data-i18n="lbl_quick_focus">Quick Layer Focus &amp; Auto-Framing</span>
+                            <button class="btn btn-sm btn-cyan btn-pill" id="aeLockCamToLayerBtn" data-tip="Lock AE Camera POI & DOF permanently to selected AE layer" data-i18n-tip="tip_lock_ae_poi" data-i18n="btn_lock_ae_poi">Lock AE POI</button>
+                        </div>
+                        <div class="focus-layer-strip" id="focusLayerStrip" style="margin-bottom:8px;"></div>
+                        <div class="autoframe-row">
+                            <div class="scrub-wrap" data-tip="Auto-Frame Fill % — Double-click to reset" data-i18n-tip="tip_af_fill"><span class="scrub-tag">FILL</span><input type="number" class="scrub-input" id="focusAutoFillPct" value="75" data-default="75" data-step="5" data-min="20" data-max="120" /><span class="scrub-unit">%</span></div>
+                            <select id="autoFrameTargetKf" data-tip="Choose which camera keyframe to apply Auto-Frame to" data-i18n-tip="tip_af_target"></select>
+                            <button class="btn btn-sm btn-primary btn-pill" id="autoFrameSelLayerBtn" data-tip="Auto-frame selected layer to exact Fill % on chosen keyframe" data-i18n-tip="tip_af_btn" data-i18n="btn_auto_frame">Auto-Frame Layer</button>
+                        </div>
+                    </div>
+
+                    <!-- Spherical Auto-Focus & Tour (span 6) -->
+                    <div class="card b-6" data-widget-id="w-autofocus" data-widget-title="Spherical Focus & Tour" data-i18n-widget="wt_autofocus" data-home="panel-focus">
+                        <div class="card-title"><span data-i18n="lbl_spherical_focus">Spherical Focus &amp; Tour</span></div>
+                        <div class="grid-2" style="margin-bottom: 6px;">
+                            <div class="scrub-wrap" data-tip="Camera distance from target — Double-click to reset" data-i18n-tip="tip_focus_dist"><span class="scrub-tag">DST</span><input type="number" class="scrub-input" id="focusDist" value="1500" data-default="1500" data-step="25" data-min="50" /></div>
+                            <div class="scrub-wrap" data-tip="Horizontal orbit angle (Yaw) — Double-click to reset" data-i18n-tip="tip_focus_yaw"><span class="scrub-tag">YAW</span><input type="number" class="scrub-input" id="focusYaw" value="0" data-default="0" data-step="1" /><span class="scrub-unit">°</span></div>
+                            <div class="scrub-wrap" data-tip="Vertical angle (Pitch) — Double-click to reset" data-i18n-tip="tip_focus_pitch"><span class="scrub-tag">PTC</span><input type="number" class="scrub-input" id="focusPitch" value="0" data-default="0" data-step="1" /><span class="scrub-unit">°</span></div>
+                            <div class="scrub-wrap" data-tip="Camera tilt (Roll) — Double-click to reset" data-i18n-tip="tip_focus_roll"><span class="scrub-tag">RLL</span><input type="number" class="scrub-input" id="focusRoll" value="0" data-default="0" data-step="0.5" /><span class="scrub-unit">°</span></div>
+                            <div class="scrub-wrap" data-tip="Transition duration (s) — Double-click to reset" data-i18n-tip="tip_focus_dur"><span class="scrub-tag">T</span><input type="number" class="scrub-input" id="focusDur" value="2.2" data-default="2.2" data-step="0.1" data-min="0.1" /><span class="scrub-unit">s</span></div>
+                            <div class="scrub-wrap" data-tip="Easing influence (%) — Double-click to reset" data-i18n-tip="tip_focus_ease"><span class="scrub-tag">E</span><input type="number" class="scrub-input" id="focusEase" value="84" data-default="84" data-step="1" data-min="1" data-max="100" /><span class="scrub-unit">%</span></div>
+                        </div>
+                        <label class="toggle" style="margin-bottom: 8px;" data-tip="Alternate subtle angles between layers in Tour" data-i18n-tip="tip_focus_alt"><input type="checkbox" id="focusAltAngles" checked /><span class="toggle-track"></span><span data-i18n="tgl_alt_angles">Alternate Angles</span></label>
+                        <div class="grid-2">
+                            <button class="btn btn-sm btn-primary btn-pill" id="focusSelectedBtn" data-tip="Add a new keyframe focused on the selected layer" data-i18n-tip="tip_focus_add" data-i18n="btn_add_focus">+ Focus</button>
+                            <button class="btn btn-sm btn-cyan btn-pill" id="tourAllBtn" data-tip="Generate an automatic camera tour across all layers" data-i18n-tip="tip_focus_tour" data-i18n="btn_layer_tour">Layer Tour</button>
+                        </div>
+                    </div>
+
+                    <!-- Rack Focus A -> B Builder + Manual POI (span 6) -->
+                    <div class="card b-6" data-widget-id="w-poi" data-widget-title="Rack Focus & POI" data-i18n-widget="wt_poi" data-home="panel-focus">
+                        <div class="card-title"><span data-i18n="lbl_rack_focus">Rack Focus (A → B)</span></div>
+                        <div class="grid-2" style="margin-bottom:6px;">
+                            <select id="rackLayerA" data-tip="Starting focus layer (A)" data-i18n-tip="tip_rack_a"></select>
+                            <select id="rackLayerB" data-tip="Ending focus layer (B)" data-i18n-tip="tip_rack_b"></select>
+                        </div>
+                        <button class="btn btn-sm btn-primary btn-pill" style="width:100%; margin-bottom:10px;" id="buildRackFocusBtn" data-tip="Build cinematic Rack Focus pull from Layer A to Layer B" data-i18n-tip="tip_rack_build" data-i18n="btn_build_rack">Build Rack Focus Pull</button>
+
+                        <div class="card-title"><span data-i18n="lbl_manual_poi">Manual POI</span></div>
+                        <div class="grid-3" style="margin-bottom: 6px;">
+                            <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-x">X</span><input type="number" class="scrub-input" id="customPoiX" value="0" data-default="0" data-step="15" /></div>
+                            <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-y">Y</span><input type="number" class="scrub-input" id="customPoiY" value="0" data-default="0" data-step="15" /></div>
+                            <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-z">Z</span><input type="number" class="scrub-input" id="customPoiZ" value="0" data-default="0" data-step="15" /></div>
+                        </div>
+                        <div class="icon-toolbar" style="margin-bottom:8px;">
+                            <button class="btn btn-sm btn-cyan btn-pill" style="flex:1;" id="applyPoiSelectedKfBtn" data-tip="Apply manual POI to selected keyframe" data-i18n-tip="tip_poi_kf">KF</button>
+                            <button class="btn btn-sm btn-pill" style="flex:1;" id="applyPoiAllKfsBtn" data-tip="Apply manual POI to all keyframes" data-i18n-tip="tip_poi_all" data-i18n="btn_all">All</button>
+                            <button class="icon-btn" id="aimPoiAtLayerBtn" data-tip="Aim POI directly at selected layer" data-i18n-tip="tip_poi_aim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2"></circle></svg></button>
+                            <button class="icon-btn" id="selectPoiGizmoBtn" data-tip="Switch 3D Gizmo to move POI" data-i18n-tip="tip_poi_gizmo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 9 2 12 5 15"></polyline><polyline points="9 5 12 2 15 5"></polyline><polyline points="15 19 12 22 9 19"></polyline><polyline points="19 9 22 12 19 15"></polyline><line x1="2" y1="12" x2="22" y2="12"></line><line x1="12" y1="2" x2="12" y2="22"></line></svg></button>
+                        </div>
+                        <div class="grid-3">
+                            <button class="btn btn-sm btn-pill" id="genOrbit360Btn" data-tip="Generate 360° orbital camera path" data-i18n-tip="tip_route_360">360°</button>
+                            <button class="btn btn-sm btn-pill" id="genFigure8Btn" data-tip="Generate smooth Figure-8 (∞) camera path" data-i18n-tip="tip_route_fig8">∞</button>
+                            <button class="btn btn-sm btn-pill" id="genTunnelFlyBtn" data-tip="Generate Z-depth fly-through tunnel path" data-i18n-tip="tip_route_tunnel" data-i18n="btn_tunnel">Tunnel</button>
+                            <button class="btn btn-sm btn-pill" id="genSpiralUpBtn" data-tip="Generate ascending spiral camera path" data-i18n-tip="tip_route_spiral" data-i18n="btn_spiral">Spiral</button>
+                            <button class="btn btn-sm btn-pill" id="genSwayBtn" data-tip="Load pendulum parallax sway path" data-i18n-tip="tip_route_sway" data-i18n="btn_sway">Sway</button>
+                            <button class="btn btn-sm btn-pill" id="genDollyZoomBtn" data-tip="Load Hitchcock Dolly Zoom (Vertigo) path" data-i18n-tip="tip_route_vertigo" data-i18n="btn_vertigo">Vertigo</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= 3. SPACE 3D, GROUPS & LAYERS ================= -->
+            <div class="panel-view" id="panel-space">
+                <div class="panel-header"><div class="panel-title" data-i18n="hdr_space">Space 3D, Groups &amp; Layers</div></div>
+
+                <div class="bento-fluid">
+                    <!-- Groups (span 12) -->
+                    <div class="card b-12" data-widget-id="w-groups" data-widget-title="Groups (Nulls)" data-i18n-widget="wt_groups" data-home="panel-space">
+                        <div class="card-title">
+                            <span data-i18n="lbl_groups_nulls">Groups (Centroid Nulls)</span>
+                            <div class="card-actions">
+                                <button class="icon-btn primary" id="addGroupBtn" data-tip="Create new 3D Layer Group (Centroid Null)" data-i18n-tip="tip_add_group"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
+                                <button class="icon-btn danger" id="delGroupBtn" data-tip="Delete active group" data-i18n-tip="tip_del_group"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg></button>
+                            </div>
+                        </div>
+                        <div class="group-strip" id="groupStrip"></div>
+                        <div id="groupInspector" style="display:none;">
+                            <div class="grid-3" style="margin-bottom: 5px;">
+                                <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-x">GX</span><input type="number" class="scrub-input" id="grpX" data-default="0" data-step="15" /></div>
+                                <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-y">GY</span><input type="number" class="scrub-input" id="grpY" data-default="0" data-step="15" /></div>
+                                <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-z">GZ</span><input type="number" class="scrub-input" id="grpZ" data-default="0" data-step="25" /></div>
+                            </div>
+                            <div class="grid-3" style="margin-bottom: 5px;">
+                                <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-x">RX</span><input type="number" class="scrub-input" id="grpRX" data-default="0" data-step="1" /><span class="scrub-unit">°</span></div>
+                                <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-y">RY</span><input type="number" class="scrub-input" id="grpRY" data-default="0" data-step="1" /><span class="scrub-unit">°</span></div>
+                                <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-z">RZ</span><input type="number" class="scrub-input" id="grpRZ" data-default="0" data-step="1" /><span class="scrub-unit">°</span></div>
+                            </div>
+                            <div class="grid-3" style="margin-bottom: 5px;">
+                                <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">RPOS</span><input type="number" class="scrub-input" id="grpRandPos" value="0" data-default="0" data-step="15" data-min="0" /></div>
+                                <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">RROT</span><input type="number" class="scrub-input" id="grpRandRot" value="0" data-default="0" data-step="1" data-min="0" /><span class="scrub-unit">°</span></div>
+                                <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">SEED</span><input type="number" class="scrub-input" id="grpRandSeed" value="1" data-default="1" data-step="1" data-min="1" /></div>
+                            </div>
+                            <div class="grid-3" style="margin-bottom: 7px;">
+                                <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">SCL</span><input type="number" class="scrub-input" id="grpScale" data-default="100" data-step="1" data-min="1" /><span class="scrub-unit">%</span></div>
+                                <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">OP</span><input type="number" class="scrub-input" id="grpOpacity" data-default="100" data-step="1" data-min="0" data-max="100" /><span class="scrub-unit">%</span></div>
+                                <label class="toggle" data-tip="Add Effect Control sliders to Group Null in AE" data-i18n-tip="tip_grp_sliders"><input type="checkbox" id="grpEffectControlsToggle" checked /><span class="toggle-track"></span><span data-i18n="tgl_sliders">Sliders</span></label>
+                            </div>
+                            <div class="grid-2">
+                                <button class="btn btn-sm btn-cyan btn-pill" id="assignSelToGroupBtn" data-tip="Assign selected layers to active group" data-i18n-tip="tip_grp_assign" data-i18n="btn_assign_sel">+ Assign Sel.</button>
+                                <button class="btn btn-sm btn-pill" id="removeSelFromGroupBtn" data-tip="Remove selected layers from group" data-i18n-tip="tip_grp_remove" data-i18n="btn_remove_sel">− Remove Sel.</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3D Layouts & Precision Tools (span 7) -->
+                    <div class="card b-7" data-widget-id="w-space-xyz" data-widget-title="3D Layouts & Alignment" data-i18n-widget="wt_space_xyz" data-home="panel-space">
+                        <div class="card-title"><span data-i18n="lbl_3d_layouts">3D Layouts &amp; Alignment</span></div>
+                        <div class="grid-4" style="margin-bottom: 6px;">
+                            <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-x">X</span><input type="number" class="scrub-input" id="spaceStepX" value="800" data-default="800" data-step="25" /></div>
+                            <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-y">Y</span><input type="number" class="scrub-input" id="spaceStepY" value="500" data-default="500" data-step="25" /></div>
+                            <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-z">Z</span><input type="number" class="scrub-input" id="spaceStepZ" value="450" data-default="450" data-step="25" /></div>
+                            <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">COL</span><input type="number" class="scrub-input" id="spaceGridCols" value="0" data-default="0" data-step="1" data-min="0" /></div>
+                        </div>
+                        <div class="grid-2" style="margin-bottom: 7px;">
+                            <label class="toggle" data-tip="Compensate layer scale by Z depth (Multiplane)" data-i18n-tip="tip_space_multiplane"><input type="checkbox" id="spaceCompScale" checked /><span class="toggle-track"></span><span data-i18n="tgl_multiplane">Multiplane</span></label>
+                            <label class="toggle" data-tip="Auto-orient layers toward active camera in AE" data-i18n-tip="tip_space_orient"><input type="checkbox" id="spaceAutoOrient" /><span class="toggle-track"></span><span data-i18n="tgl_auto_orient">Auto-Orient</span></label>
+                        </div>
+                        <div class="icon-toolbar" style="margin-bottom:6px;">
+                            <button class="icon-btn primary" id="distributeXYZBtn" data-tip="Distribute layers evenly along X / Y / Z" data-i18n-tip="tip_dist_xyz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="20" x2="20" y2="4"></line><circle cx="6" cy="18" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="18" cy="6" r="2"></circle></svg></button>
+                            <button class="icon-btn" id="layoutGridBtn" data-tip="Arrange layers in a 3D Grid" data-i18n-tip="tip_layout_grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg></button>
+                            <button class="icon-btn" id="layoutArcBtn" data-tip="Arrange layers in a curved 3D Arc" data-i18n-tip="tip_layout_arc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17a9 9 0 0 1 18 0"></path></svg></button>
+                            <button class="icon-btn" id="layoutSphereBtn" data-tip="Arrange layers on a 3D Sphere" data-i18n-tip="tip_layout_sphere"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="9" ry="3.5"></ellipse></svg></button>
+                            <button class="icon-btn" id="layoutSpiralBtn" data-tip="Arrange layers along a 3D Spiral" data-i18n-tip="tip_layout_spiral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 12c0-2 2-2 2 0s-4 4-4 0 6-6 6 0-8 8-8 0"></path></svg></button>
+                            <button class="icon-btn" id="layoutWaveBtn" data-tip="Arrange layers in a 3D Sine Wave" data-i18n-tip="tip_layout_wave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12c3-6 6 6 10 0s7 6 10 0"></path></svg></button>
+                            <button class="icon-btn" id="layoutFloorSnapBtn" data-tip="Snap selected layers onto the 3D floor" data-i18n-tip="tip_layout_floor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="20" x2="21" y2="20"></line><path d="M12 4v12M8 12l4 4 4-4"></path></svg></button>
+                        </div>
+                        <div class="icon-toolbar">
+                            <button class="btn btn-sm btn-pill" id="alignXBtn" data-tip="Align selected layers on X axis" data-i18n-tip="tip_align_x">AX</button>
+                            <button class="btn btn-sm btn-pill" id="alignYBtn" data-tip="Align selected layers on Y axis" data-i18n-tip="tip_align_y">AY</button>
+                            <button class="btn btn-sm btn-pill" id="alignZBtn" data-tip="Align selected layers on Z axis" data-i18n-tip="tip_align_z">AZ</button>
+                            <button class="btn btn-sm btn-pill" id="mirrorLayersXBtn" data-tip="Mirror selected layers horizontally on X" data-i18n-tip="tip_flip_x" data-i18n="btn_flip_x">Flip X</button>
+                            <button class="btn btn-sm btn-pill" id="resetLayerRotsBtn" data-tip="Reset X/Y/Z rotations of selected layers to 0°" data-i18n-tip="tip_zero_rot" data-i18n="btn_zero_rot">0° Rot</button>
+                        </div>
+                    </div>
+
+                    <!-- Randomizer (span 5) -->
+                    <div class="card b-5" data-widget-id="w-randomizer" data-widget-title="3D Randomizer" data-i18n-widget="wt_randomizer" data-home="panel-space">
+                        <div class="card-title"><span data-i18n="lbl_3d_randomizer">3D Randomizer</span></div>
+                        <div class="grid-3" style="margin-bottom: 6px;">
+                            <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-x">X</span><input type="number" class="scrub-input" id="randRangeX" value="1800" data-default="1800" data-step="50" data-min="0" /></div>
+                            <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-y">Y</span><input type="number" class="scrub-input" id="randRangeY" value="900" data-default="900" data-step="50" data-min="0" /></div>
+                            <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-z">Z</span><input type="number" class="scrub-input" id="randRangeZ" value="2800" data-default="2800" data-step="50" data-min="0" /></div>
+                        </div>
+                        <label class="toggle" style="margin-bottom: 8px;" data-tip="Include random ±15° rotation when randomizing" data-i18n-tip="tip_rand_rot"><input type="checkbox" id="randIncludeRot" /><span class="toggle-track"></span><span data-i18n="tgl_rot_15">Rot ±15°</span></label>
+                        <div class="grid-2">
+                            <button class="btn btn-sm btn-cyan btn-pill" id="randomizeLayersBtn" data-tip="Randomize 3D positions within X/Y/Z ranges" data-i18n-tip="tip_rand_run" data-i18n="btn_random">Random</button>
+                            <button class="btn btn-sm btn-pill" id="restoreLayersBtn" data-tip="Restore layers to their original imported positions" data-i18n-tip="tip_rand_reset" data-i18n="btn_reset">Reset</button>
+                        </div>
+                    </div>
+
+                    <!-- Layer Anim Presets (span 12) -->
+                    <div class="card b-12" data-widget-id="w-layer-anim" data-widget-title="Layer Animation" data-i18n-widget="wt_layer_anim" data-home="panel-space">
+                        <div class="card-title"><span data-i18n="lbl_layer_anim">Layer Animation (12 Presets)</span></div>
+                        <div class="grid-2" style="margin-bottom: 6px;">
+                            <select id="layerAnimPresetSelect" data-tip="Choose a layer entrance/loop animation preset" data-i18n-tip="tip_lyr_preset"></select>
+                            <div class="segmented">
+                                <button class="seg-btn active" data-lyrengine="keyframes" data-tip="Generate native AE keyframes" data-i18n-tip="tip_engine_keys" data-i18n="btn_keys">Keys</button>
+                                <button class="seg-btn" data-lyrengine="expressions" data-tip="Generate procedural AE expressions" data-i18n-tip="tip_engine_expr" data-i18n="btn_expr">Expr</button>
+                            </div>
+                        </div>
+                        <div class="grid-3" style="margin-bottom: 7px;">
+                            <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">STG</span><input type="number" class="scrub-input" id="layerAnimStagger" value="0.12" data-default="0.12" data-step="0.02" data-min="0" /><span class="scrub-unit">s</span></div>
+                            <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">DUR</span><input type="number" class="scrub-input" id="layerAnimDur" value="0.9" data-default="0.9" data-step="0.05" data-min="0.15" /><span class="scrub-unit">s</span></div>
+                            <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">E</span><input type="number" class="scrub-input" id="layerAnimEase" value="84" data-default="84" data-step="1" data-min="1" data-max="100" /><span class="scrub-unit">%</span></div>
+                        </div>
+                        <div class="grid-2">
+                            <button class="btn btn-sm btn-primary btn-pill" id="assignLayerAnimBtn" data-tip="Preview layer animation inside 3D viewport" data-i18n-tip="tip_lyr_preview" data-i18n="btn_preview">Preview</button>
+                            <button class="btn btn-sm btn-cyan btn-pill" id="applyLayerAnimAeBtn" data-tip="Apply animation directly to selected layers in AE" data-i18n-tip="tip_lyr_apply_ae" data-i18n="btn_apply_anim_ae">Apply AE</button>
+                        </div>
+                    </div>
+
+                    <!-- Layers List & Inspector (span 12) -->
+                    <div class="card b-12" data-widget-id="w-layers-list" data-widget-title="Imported Layers" data-i18n-widget="wt_layers_list" data-home="panel-space">
+                        <div class="card-title">
+                            <span data-i18n="lbl_imported_layers">Imported Layers</span>
+                            <div class="card-actions">
+                                <button class="icon-btn danger" id="delLayerBtn" data-tip="Remove selected layers from Proton scene" data-i18n-tip="tip_del_layer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg></button>
+                            </div>
+                        </div>
+                        <div class="item-list" id="layerList"></div>
+
+                        <div id="layerInspector" style="margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--border); display:none;">
+                            <div class="card-title">
+                                <span id="layerInspectorTitle" data-i18n="lbl_layer">Layer</span>
+                                <label class="toggle" style="font-size:10px;" data-tip="Show or hide Rotation, Scale & Opacity controls" data-i18n-tip="tip_adv_params"><input type="checkbox" id="showAdvLayerParams" checked /><span class="toggle-track"></span><span data-i18n="tgl_rot_scale">Rot/Scale</span></label>
+                            </div>
+                            <div class="grid-3" style="margin-bottom: 5px;">
+                                <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-x">X</span><input type="number" class="scrub-input" id="lyrX" data-default="0" data-step="10" /></div>
+                                <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-y">Y</span><input type="number" class="scrub-input" id="lyrY" data-default="0" data-step="10" /></div>
+                                <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-z">Z</span><input type="number" class="scrub-input" id="lyrZ" data-default="0" data-step="20" /></div>
+                            </div>
+                            <div id="advLayerParamsBlock">
+                                <div class="grid-3" style="margin-bottom: 5px;">
+                                    <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-x">RX</span><input type="number" class="scrub-input" id="lyrRX" data-default="0" data-step="1" /><span class="scrub-unit">°</span></div>
+                                    <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-y">RY</span><input type="number" class="scrub-input" id="lyrRY" data-default="0" data-step="1" /><span class="scrub-unit">°</span></div>
+                                    <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag ax-z">RZ</span><input type="number" class="scrub-input" id="lyrRZ" data-default="0" data-step="1" /><span class="scrub-unit">°</span></div>
+                                </div>
+                                <div class="scale-lock-row">
+                                    <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">SX</span><input type="number" class="scrub-input" id="lyrSX" data-default="100" data-step="1" data-min="1" /><span class="scrub-unit">%</span></div>
+                                    <button class="lock-btn locked" id="uniformScaleLockBtn" data-tip="Lock uniform X/Y scaling" data-i18n-tip="tip_scale_lock">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                                    </button>
+                                    <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">SY</span><input type="number" class="scrub-input" id="lyrSY" data-default="100" data-step="1" data-min="1" /><span class="scrub-unit">%</span></div>
+                                    <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">OP</span><input type="number" class="scrub-input" id="lyrOp" data-default="100" data-step="1" data-min="0" data-max="100" /><span class="scrub-unit">%</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= 4. VFX, LIGHTING & COMPOSITING STUDIO ================= -->
+            <div class="panel-view" id="panel-stage">
+                <div class="panel-header">
+                    <div class="panel-title" data-i18n="hdr_vfx">VFX, Keying &amp; Compositing</div>
+                    <button class="icon-btn danger" id="cleanEnvBtn" data-tip="Remove all lights and VFX created by Proton in AE" data-i18n-tip="tip_clean_env"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg></button>
+                </div>
+
+                <div class="card" data-widget-id="w-stage-lights" data-widget-title="3D Lighting Rigs (8)" data-i18n-widget="wt_stage_lights" data-home="panel-stage">
+                    <div class="card-title"><span data-i18n="lbl_lights">3D Lighting Rigs (8)</span></div>
+                    <div class="tile-grid">
+                        <button class="action-tile accent" data-lightrig="noir" data-tip="Dramatic Spot Key + Cool Blue Rim Light" data-i18n-tip="tip_vfx_noir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><span>Noir Rim</span></button>
+                        <button class="action-tile" data-lightrig="documentary" data-tip="Soft 3-Point warm/cool documentary lighting" data-i18n-tip="tip_vfx_doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line></svg><span>Doc 3-Pt</span></button>
+                        <button class="action-tile" data-lightrig="cyber" data-tip="Dual Cyan & Magenta neon lights" data-i18n-tip="tip_vfx_cyber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg><span>Cyber</span></button>
+                        <button class="action-tile" data-lightrig="minimal" data-tip="Clean parallel studio key light" data-i18n-tip="tip_vfx_minimal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="16" height="16" rx="4"></rect></svg><span>Clean Key</span></button>
+                        <button class="action-tile accent" data-extralight="sunset" data-tip="Warm amber key + violet rim light" data-i18n-tip="tip_vfx_sunset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 18a5 5 0 0 0-10 0"></path><line x1="12" y1="9" x2="12" y2="2"></line></svg><span>Dual Aura</span></button>
+                        <button class="action-tile" data-extralight="top_dramatic" data-tip="Top-down dramatic spotlight with shadows" data-i18n-tip="tip_vfx_top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 4 19 20 19 12 2"></polygon></svg><span>Top Spot</span></button>
+                        <button class="action-tile" data-compvfx="studio_white" data-tip="Dual white product studio softboxes" data-i18n-tip="tip_vfx_softbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="7" height="14" rx="2"></rect><rect x="14" y="5" width="7" height="14" rx="2"></rect></svg><span>Softbox</span></button>
+                        <button class="action-tile" data-compvfx="horror_under" data-tip="Suspenseful red under-lighting" data-i18n-tip="tip_vfx_under_red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 22 4 5 20 5 12 22"></polygon></svg><span>Under Red</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= 5. PRESETS (24 BUILT-IN + CUSTOM) ================= -->
+            <div class="panel-view" id="panel-presets">
+                <div class="panel-header">
+                    <div class="panel-title" data-i18n="hdr_presets">Cinematic Presets (24+)</div>
+                    <div style="display:flex; gap:4px;">
+                        <button class="icon-btn" id="exportPresetsBtn" data-tip="Export custom presets (.json)" data-i18n-tip="tip_export_presets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></button>
+                        <button class="icon-btn" id="importPresetsBtn" data-tip="Import presets (.json)" data-i18n-tip="tip_import_presets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg></button>
+                    </div>
+                </div>
+
+                <div class="card" data-widget-id="w-save-preset" data-widget-title="Save Preset" data-i18n-widget="wt_save_preset" data-home="panel-presets">
+                    <div class="card-title"><span data-i18n="lbl_save_current">Save Current Scene</span></div>
+                    <div class="grid-2" style="margin-bottom: 7px;">
+                        <input type="text" id="presetNameInput" placeholder="Preset name..." data-i18n-placeholder="ph_preset_name" />
+                        <select id="presetCatInput" data-tip="Choose preset category" data-i18n-tip="tip_filter_cat">
+                            <option value="Personalizado" data-i18n="cat_custom">Custom</option>
+                            <option value="Documental" data-i18n="cat_doc">Documentary</option>
+                            <option value="Cinematográfico" data-i18n="cat_cine">Cinematic</option>
+                            <option value="Mograph" data-i18n="cat_mograph">Mograph</option>
+                            <option value="Producto" data-i18n="cat_product">Product</option>
+                            <option value="Acción" data-i18n="cat_action">Action</option>
+                            <option value="Transición" data-i18n="cat_transition">Transition</option>
+                        </select>
+                    </div>
+                    <div class="grid-3" style="margin-bottom: 7px;">
+                        <label class="toggle" data-tip="Include cameras & keyframes in preset" data-i18n-tip="tip_save_cam"><input type="checkbox" id="saveOptCam" checked /><span class="toggle-track"></span><span data-i18n="tgl_camera">Camera</span></label>
+                        <label class="toggle" data-tip="Include Space 3D layout settings in preset" data-i18n-tip="tip_save_space"><input type="checkbox" id="saveOptSpace" checked /><span class="toggle-track"></span><span>3D</span></label>
+                        <label class="toggle" data-tip="Include current layer transforms in preset" data-i18n-tip="tip_save_layers"><input type="checkbox" id="saveOptLayers" /><span class="toggle-track"></span><span data-i18n="lbl_layers">Layers</span></label>
+                    </div>
+                    <div class="control-row" style="margin-bottom: 8px;">
+                        <label class="toggle" data-tip="Capture thumbnail preview for preset card" data-i18n-tip="tip_save_media"><input type="checkbox" id="saveOptMedia" checked /><span class="toggle-track"></span><span data-i18n="tgl_thumbnail">Thumbnail</span></label>
+                        <select id="saveMediaType" style="width: 150px;" data-tip="Capture thumbnail preview for preset card" data-i18n-tip="tip_save_media">
+                            <option value="gif" data-i18n="opt_gif_hover">Hover GIF</option>
+                            <option value="image" data-i18n="opt_jpg_image">JPG Image</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary btn-pill" style="width:100%;" id="savePresetBtn" data-tip="Save current scene as a reusable preset" data-i18n-tip="tip_save_preset_btn"><span data-i18n="btn_save_preset">Save Preset</span></button>
+                    <input type="file" id="importFileInput" accept=".json" style="display:none;" />
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
+                        <span data-i18n="lbl_library">Preset Library</span>
+                        <select id="presetFilterCat" style="width: 125px; padding: 3px 6px;" data-tip="Filter presets by category" data-i18n-tip="tip_filter_cat">
+                            <option value="ALL" data-i18n="cat_all">All</option>
+                            <option value="Cinematográfico" data-i18n="cat_cine">Cinematic</option>
+                            <option value="Documental" data-i18n="cat_doc">Documentary</option>
+                            <option value="Mograph" data-i18n="cat_mograph">Mograph</option>
+                            <option value="Producto" data-i18n="cat_product">Product</option>
+                            <option value="Acción" data-i18n="cat_action">Action</option>
+                            <option value="Transición" data-i18n="cat_transition">Transition</option>
+                            <option value="Personalizado" data-i18n="cat_my_presets">My Presets</option>
+                        </select>
+                    </div>
+                    <div class="preset-grid" id="presetGrid"></div>
+                </div>
+            </div>
+            <!-- ================= 6. READ-ONLY DISCORD PROFILE, SERVER ROLE & GUMROAD LICENSE ================= -->
+            <div class="panel-view" id="panel-profile">
+                <div class="panel-header">
+                    <div class="panel-title" data-i18n="hdr_profile">Your Profile</div>
+                    <span class="account-mode-pill local" id="accountModePill" data-i18n="acc_mode_local">Local Mode</span>
+                </div>
+
+                <!-- Read-Only Profile Hero (Updated exclusively from Discord account & server role) -->
+                <div class="profile-hero readonly-profile-hero">
+                    <div class="avatar-circle readonly-avatar" id="profileAvatar" data-tip="Synced automatically from your Discord profile" data-i18n-tip="tip_avatar_discord">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    </div>
+                    <div style="flex:1; min-width:0;">
+                        <div style="font-size:13.5px; font-weight:700; color:#fff;" id="profileDisplayName" data-i18n="prof_local_user">Local User</div>
+                        <div style="font-size:10.5px; color:var(--text-3); margin-bottom:6px;" id="profileDisplayHandle" data-i18n="prof_discord_hint">Sign in with Discord to load your profile &amp; server role</div>
+                        <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                            <span class="discord-role-pill" id="discordRoleBadge" style="display:none;" data-tip="Detected automatically from your role in the Andromeda Studio Discord server" data-i18n-tip="tip_discord_role">Andromeda Member</span>
+                            <span class="license-pill unverified" id="licenseBadge" data-i18n="prof_no_license">Not Activated</span>
+                            <span class="cloud-sync-pill" id="cloudSyncStatusPill" style="display:none;">Synced</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Discord Cloud Account & Cross-Plugin Sync Card -->
+                <div class="card discord-account-card" id="discordAccountCard">
+                    <div class="card-title">
+                        <span style="display:inline-flex; align-items:center; gap:6px;">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="#818cf8"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+                            <span data-i18n="lbl_discord_account">Andromeda Cloud Account</span>
+                        </span>
+                        <span class="rec-badge" id="discordRecBadge" data-i18n="badge_recommended">Recommended</span>
+                    </div>
+
+                    <!-- Signed-out View -->
+                    <div id="discordSignedOutBlock">
+                        <p class="account-hint" data-i18n="desc_discord_sync">Sign in with Discord to load your Discord profile &amp; server role, and sync your settings, presets &amp; licenses across devices and all Andromeda Studio plugins.</p>
+                        <div class="grid-2">
+                            <button class="btn btn-sm btn-pill social-btn-discord" id="profileDiscordLoginBtn" data-tip="Sign in with Discord to sync profile, role, settings & presets" data-i18n-tip="tip_discord_login">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+                                <span data-i18n="btn_login_discord">Continue with Discord</span>
+                            </button>
+                            <button class="btn btn-sm btn-pill" id="profileJoinServerBtn" data-tip="Join Andromeda Studio Discord server for roles, support & bug reports" data-i18n-tip="tip_discord">
+                                <span data-i18n="btn_join_server">Join Server</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Signed-in View -->
+                    <div id="discordSignedInBlock" style="display:none;">
+                        <div class="discord-connected-row">
+                            <div>
+                                <div class="discord-user-handle" id="discordHandleLabel">@user</div>
+                                <div class="discord-sync-meta" id="discordLastSyncLabel" data-i18n="lbl_cloud_active">Connected to Andromeda Cloud</div>
+                            </div>
+                            <button class="icon-btn ghost" id="refreshDiscordRoleBtn" data-tip="Re-sync Discord profile & server role" data-i18n-tip="tip_refresh_role"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg></button>
+                        </div>
+                        <div class="grid-3" style="margin-bottom:6px;">
+                            <button class="btn btn-sm btn-primary btn-pill" id="cloudSyncNowBtn" data-tip="Save current Proton settings & presets to your Discord cloud" data-i18n-tip="tip_save_cloud" data-i18n="btn_save_cloud">Save to Cloud</button>
+                            <button class="btn btn-sm btn-cyan btn-pill" id="cloudPullNowBtn" data-tip="Replace local Proton settings & presets with your saved cloud config" data-i18n-tip="tip_load_cloud" data-i18n="btn_load_cloud">Load Cloud</button>
+                            <button class="btn btn-sm btn-danger btn-pill" id="discordSignOutBtn" data-tip="Sign out and switch back to Local Mode" data-i18n-tip="tip_discord_signout" data-i18n="btn_sign_out">Sign Out</button>
+                        </div>
+                        <button class="btn btn-sm btn-pill" style="width:100%;" id="profileJoinServerBtn2" data-tip="Join Andromeda Studio Discord server for roles, support & bug reports" data-i18n-tip="tip_discord" data-i18n="btn_discord_community">Join Discord Server (Community &amp; Bugs)</button>
+                    </div>
+                </div>
+
+                <!-- Gumroad License Key Activation Card (Matches Proton Panel Aesthetic) -->
+                <div class="card license-card" id="gumroadLicenseCard">
+                    <div class="card-title">
+                        <span style="display:inline-flex; align-items:center; gap:6px;">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+                            <span data-i18n="prof_lbl_license">Gumroad License Key</span>
+                        </span>
+                        <span class="license-status-tag" id="licenseStatusTag" data-i18n="lic_tag_unverified">Unverified</span>
+                    </div>
+
+                    <div class="license-input-row">
+                        <input type="text" id="licenseKeyInput" class="license-key-field" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" autocomplete="off" spellcheck="false" />
+                        <button class="btn btn-sm btn-primary btn-pill" id="verifyLicenseBtn" data-tip="Verify your Gumroad license key online" data-i18n-tip="tip_verify_license" data-i18n="btn_verify_license">Verify Key</button>
+                    </div>
+
+                    <div class="license-feedback-msg" id="profileLicenseMsg"></div>
+                    <div class="license-verified-meta" id="licenseVerifiedMeta" style="display:none;">
+                        <div class="license-meta-info">
+                            <span id="licenseBuyerEmail">buyer@email.com</span>
+                            <span id="licenseActivatedDate"></span>
+                        </div>
+                        <button class="btn btn-sm btn-danger btn-pill" id="clearLicenseBtn" data-tip="Deactivate license key (re-locks panel)" data-i18n-tip="tip_clear_license" data-i18n="btn_deactivate">Deactivate</button>
+                    </div>
+
+                    <div class="license-footer-row">
+                        <span class="machine-id-chip" id="machineIdLabel">ID</span>
+                        <button class="btn btn-sm btn-pill social-btn-gumroad" id="buyLicenseBtn" data-tip="Open Gumroad Library to get your API Key" data-i18n-tip="tip_get_api_key" data-i18n="btn_get_api_key">Get API Key</button>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid-3">
+                    <div class="stat-box"><div class="stat-num" id="statScenes">1</div><div class="stat-lbl" data-i18n="prof_stat_scenes">Scenes</div></div>
+                    <div class="stat-box"><div class="stat-num" id="statCams">1</div><div class="stat-lbl" data-i18n="prof_stat_cams">Cameras</div></div>
+                    <div class="stat-box"><div class="stat-num" id="statPresets">0</div><div class="stat-lbl" data-i18n="prof_stat_presets">My Presets</div></div>
+                </div>
+            </div>
+
+
+
+
+
+            <!-- ================= 7. SETTINGS, PROTON BANNER, THEMES, FONTS & ABOUT ================= -->
+            <div class="panel-view" id="panel-settings">
+                <!-- Sleek Proton Plugin Banner -->
+                <div class="proton-banner-img-wrap">
+                    <img src="assets/proton-banner.png" alt="Proton — Andromeda Studio" />
+                    <span class="about-badge banner-ver">v1.0</span>
+                </div>
+<div class="bento-fluid">
+                    <div class="card b-12">
+                        <div class="card-title"><span data-i18n="lbl_theme_style">Interface Theme &amp; Architecture</span></div>
+                        <div class="theme-grid" id="themeGrid">
+                            <button class="theme-card active" data-theme-id="proton" data-tip="Change color theme (keeps your nav layout)" data-i18n-tip="tip_theme_card"><div class="theme-preview" style="background:linear-gradient(120deg, #38bdf8, #080b16 50%, #a855f7);"></div><div class="theme-name">Proton Core</div></button>
+                            <button class="theme-card" data-theme-id="mufi" data-tip="Change color theme (keeps your nav layout)" data-i18n-tip="tip_theme_card"><div class="theme-preview" style="background:linear-gradient(120deg, #f97316, #090611 45%, #9333ea);"></div><div class="theme-name">Mufi Aura</div></button>
+                            <button class="theme-card" data-theme-id="meetai" data-tip="Change color theme (keeps your nav layout)" data-i18n-tip="tip_theme_card"><div class="theme-preview" style="background:linear-gradient(120deg, #ec4899, #09050e 45%, #a855f7);"></div><div class="theme-name">Meet AI</div></button>
+                            <button class="theme-card" data-theme-id="sapphire" data-tip="Change color theme (keeps your nav layout)" data-i18n-tip="tip_theme_card"><div class="theme-preview" style="background:linear-gradient(120deg, #818cf8, #12111e 50%, #c084fc);"></div><div class="theme-name">Sapphire</div></button>
+                            <button class="theme-card" data-theme-id="aaru" data-tip="Change color theme (keeps your nav layout)" data-i18n-tip="tip_theme_card"><div class="theme-preview" style="background:linear-gradient(120deg, #38bdf8, #070d1a 55%, #f97316);"></div><div class="theme-name">Aaru Focus</div></button>
+                            <button class="theme-card" data-theme-id="quantix" data-tip="Change color theme (keeps your nav layout)" data-i18n-tip="tip_theme_card"><div class="theme-preview" style="background:linear-gradient(120deg, #1e293b, #0c0e12 55%, #38bdf8);"></div><div class="theme-name">Quantix</div></button>
+                            <button class="theme-card" data-theme-id="quantixpro" data-tip="Change color theme (keeps your nav layout)" data-i18n-tip="tip_theme_card"><div class="theme-preview" style="background:linear-gradient(120deg, #27293d, #090a0d 55%, #818cf8);"></div><div class="theme-name">Quantix Pro</div></button>
+                        </div>
+
+                        <div class="grid-3" style="margin-bottom: 10px;">
+                            <div>
+                                <span class="field-label" data-i18n="lbl_font_family">Font Family</span>
+                                <select id="fontFamilySelect" data-tip="Choose panel interface font" data-i18n-tip="tip_font_select">
+                                    <option value="coolvetica">Coolvetica</option>
+                                    <option value="space">Space Grotesk</option>
+                                    <option value="jakarta">Plus Jakarta Sans</option>
+                                    <option value="outfit">Outfit</option>
+                                    <option value="sora">Sora</option>
+                                    <option value="syne">Syne</option>
+                                    <option value="dm">DM Sans</option>
+                                </select>
+                            </div>
+                            <div>
+                                <span class="field-label" data-i18n="lbl_language">Language</span>
+                                <div class="segmented">
+                                    <button class="seg-btn active" data-lang="en" data-tip="Switch interface to English" data-i18n-tip="tip_lang_en">EN</button>
+                                    <button class="seg-btn" data-lang="es" data-tip="Cambiar interfaz a Español" data-i18n-tip="tip_lang_es">ES</button>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="field-label" data-i18n="lbl_card_surface">Card Surface</span>
+                                <select id="cardSurfaceSelect" data-tip="Choose card glass / neon / matte style" data-i18n-tip="tip_surface_select">
+                                    <option value="glass" data-i18n="opt_glass">Liquid Glass</option>
+                                    <option value="neon" data-i18n="opt_neon">Neon Rim</option>
+                                    <option value="matte" data-i18n="opt_matte">Solid Matte</option>
+                                    <option value="flat" data-i18n="opt_flat">Flat Bento</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid-2" style="margin-bottom: 10px;">
+                            <div>
+                                <span class="field-label" data-i18n="lbl_nav_layout">Navigation Layout</span>
+                                <div class="segmented">
+                                    <button class="seg-btn active" data-navlayout="left" data-tip="Compact icon rail on the Left" data-i18n-tip="tip_nav_left" data-i18n="opt_left">Left</button>
+                                    <button class="seg-btn" data-navlayout="expanded" data-tip="Expanded labeled Sidebar on the Left" data-i18n-tip="tip_nav_expanded" data-i18n="opt_sidebar">Sidebar</button>
+                                    <button class="seg-btn" data-navlayout="top" data-tip="Horizontal navigation bar on Top" data-i18n-tip="tip_nav_top" data-i18n="opt_top">Top</button>
+                                    <button class="seg-btn" data-navlayout="right" data-tip="Compact icon rail on the Right" data-i18n-tip="tip_nav_right" data-i18n="opt_right">Right</button>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="field-label" data-i18n="lbl_preview_mode">3D Layer Render Mode</span>
+                                <div class="segmented">
+                                    <button class="seg-btn active" data-previewmedia="media" data-tip="Show real PNG/JPG images and live playing videos in 3D" data-i18n-tip="tip_prev_media" data-i18n="opt_images_video">Images / Video / 3D</button>
+                                    <button class="seg-btn" data-previewmedia="boxes" data-tip="Render all layers as clean lightweight 3D boxes" data-i18n-tip="tip_prev_boxes" data-i18n="opt_layer_boxes">Layer Boxes</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid-2" style="margin-bottom: 9px;">
+                            <div class="control-row" style="margin-bottom:0;" data-tip="Primary accent & aura color" data-i18n-tip="tip_accent1"><span class="control-label">Aura 1</span><input type="color" id="accentColor1" value="#38bdf8" /></div>
+                            <div class="control-row" style="margin-bottom:0;" data-tip="Secondary accent & aura color" data-i18n-tip="tip_accent2"><span class="control-label">Aura 2</span><input type="color" id="accentColor2" value="#a855f7" /></div>
+                        </div>
+
+                        <div class="grid-2" style="margin-bottom: 9px;">
+                            <div class="control-row" style="margin-bottom:0;" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_slider_reset"><span class="control-label" data-i18n="lbl_gui_scale">GUI Scale</span><input type="range" id="guiScaleSlider" min="85" max="120" step="5" value="100" data-default="100" /><span class="control-val" id="guiScaleVal">100%</span></div>
+                            <div class="control-row" style="margin-bottom:0;" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_slider_reset"><span class="control-label" data-i18n="lbl_aura_int">Aura</span><input type="range" id="glowIntensitySlider" min="0" max="100" step="5" value="55" data-default="55" /><span class="control-val" id="glowIntensityVal">55%</span></div>
+                            <div class="control-row" style="margin-bottom:0;" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_slider_reset"><span class="control-label" data-i18n="lbl_border_rad">Radius</span><input type="range" id="uiRadiusSlider" min="4" max="18" step="1" value="12" data-default="12" /><span class="control-val" id="uiRadiusVal">12px</span></div>
+                            <div class="control-row" style="margin-bottom:0;" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_slider_reset"><span class="control-label" data-i18n="lbl_glass_op">Opacity</span><input type="range" id="cardOpacitySlider" min="45" max="96" step="3" value="78" data-default="78" /><span class="control-val" id="cardOpacityVal">78%</span></div>
+                        </div>
+
+                        <div class="grid-3">
+                            <label class="toggle" data-tip="Toggle smooth UI transitions & animations" data-i18n-tip="tip_ui_anim"><input type="checkbox" id="uiAnimToggle" checked /><span class="toggle-track"></span><span data-i18n="tgl_ui_anim">UI Anim</span></label>
+                            <label class="toggle" data-tip="Toggle subtle dotted background pattern" data-i18n-tip="tip_stardust"><input type="checkbox" id="stardustToggle" checked /><span class="toggle-track"></span><span data-i18n="tgl_dots">Dots</span></label>
+                            
+                            <label class="toggle" data-tip="Show live 3D camera telemetry bar" data-i18n-tip="tip_hud_tele"><input type="checkbox" id="hudTeleToggle" checked /><span class="toggle-track"></span><span data-i18n="tgl_hud_3d">HUD 3D</span></label>
+                            <label class="toggle" data-tip="Show Action/Title Safe guides in POV view" data-i18n-tip="tip_safe_guides"><input type="checkbox" id="safeGuidesToggle" checked /><span class="toggle-track"></span><span data-i18n="tgl_pov_safe">POV Safe</span></label>
+                            <label class="toggle" data-tip="Show 3D reference floor grid" data-i18n-tip="tip_show_grid"><input type="checkbox" id="showGridToggle" checked /><span class="toggle-track"></span><span data-i18n="tgl_3d_grid">3D Grid</span></label>
+                            <label class="toggle" data-tip="Compact UI spacing for smaller panels" data-i18n-tip="tip_compact"><input type="checkbox" id="compactDensityToggle" /><span class="toggle-track"></span><span data-i18n="tgl_compact">Compact</span></label>
+                            <label class="toggle" data-tip="Faster 3D viewport rendering on heavy scenes" data-i18n-tip="tip_fast_mode"><input type="checkbox" id="fastModeToggle" /><span class="toggle-track"></span><span data-i18n="tgl_fast_3d">Fast 3D</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card b-7">
+                        <div class="card-title"><span data-i18n="lbl_comp">Composition</span></div>
+                        <div class="grid-3">
+                            <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">W</span><input type="number" class="scrub-input" id="compWidthInput" value="1920" data-default="1920" data-step="10" data-min="320" /></div>
+                            <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">H</span><input type="number" class="scrub-input" id="compHeightInput" value="1080" data-default="1080" data-step="10" data-min="320" /></div>
+                            <div class="scrub-wrap" data-tip="Drag to adjust • Double-click to reset" data-i18n-tip="tip_scrub_reset"><span class="scrub-tag">FPS</span><input type="number" class="scrub-input" id="compFpsInput" value="30" data-default="30" data-step="1" data-min="12" /></div>
+                        </div>
+                    </div>
+
+                    <div class="card b-5">
+                        <div class="card-title"><span data-i18n="lbl_backup">Full Backup (.json)</span></div>
+                        <div class="grid-2">
+                            <button class="btn btn-sm btn-primary btn-pill" id="settingsExportAllBtn" data-tip="Export full Proton settings, scenes & presets (.json)" data-i18n-tip="tip_export_all" data-i18n="btn_export">Export</button>
+                            <button class="btn btn-sm btn-cyan btn-pill" id="settingsImportAllBtn" data-tip="Restore full backup from .json file" data-i18n-tip="tip_import_all" data-i18n="btn_import">Import</button>
+                        </div>
+                    </div>
+
+                    <!-- Explicit Cloud Sync Save/Load for Proton (Isolated Namespace) -->
+                    <div class="card b-12 cloud-settings-card">
+                        <div class="card-title">
+                            <span data-i18n="lbl_cloud_config">Cloud Configuration (Proton)</span>
+                            <span class="cloud-sync-pill" id="settingsCloudBadge" data-i18n="acc_mode_local">Local Mode</span>
+                        </div>
+                        <p class="account-hint" style="margin-bottom:8px;" data-i18n="desc_settings_cloud">Save your Proton settings, workspace layout &amp; custom presets to your Discord cloud account. Stored separately from other Andromeda Studio plugins to prevent any conflict.</p>
+                        <div class="grid-2">
+                            <button class="btn btn-sm btn-primary btn-pill" id="settingsSaveCloudBtn" data-tip="Save current Proton settings & presets to your Discord cloud account" data-i18n-tip="tip_save_cloud" data-i18n="btn_save_config_cloud">Save Config to Cloud</button>
+                            <button class="btn btn-sm btn-cyan btn-pill" id="settingsLoadCloudBtn" data-tip="Replace local Proton settings & presets with your saved cloud config" data-i18n-tip="tip_load_cloud" data-i18n="btn_load_config_cloud">Load from Cloud</button>
+                        </div>
+                    </div>
+
+                    <!-- About Proton + Description + Gumroad + Discord -->
+                    <div class="card about-card b-12">
+                        <div class="card-title"><span data-i18n="lbl_about">About Proton</span><div class="card-actions"><button class="btn btn-sm btn-pill" id="openWelcomeBtn" data-tip="Show Welcome & Credits screen" data-i18n-tip="tip_open_welcome" data-i18n="btn_credits">Credits</button><span class="about-badge">PROTON v1.0</span></div></div>
+                        <div class="andromeda-credits-head">
+                            <img src="assets/andromeda-logo.svg" class="andromeda-brand-logo" alt="Andromeda Studio" />
+                            <div class="andromeda-brand-info">
+                                <div class="andromeda-brand-name">Andromeda Studio</div>
+                                <div class="andromeda-brand-role" data-i18n="lbl_brand_credit">Official After Effects Plugin Brand</div>
+                            </div>
+                        </div>
+                        <p class="about-desc" data-i18n="lbl_about_desc">Proton is a minimalist 3D camera, multiplane staging, and VFX workflow extension for After Effects crafted by Andromeda Studio.</p>
+                        <div class="about-discord-note" data-i18n="lbl_discord_note">Join our Discord community to connect with other creators, get updates, suggest features, and report bugs.</div>
+                        <div class="grid-2">
+                            <button class="btn btn-sm btn-pill social-btn-gumroad" id="openGumroadBtn" data-tip="Open Andromeda Studio Gumroad Store" data-i18n-tip="tip_gumroad">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                                <span data-i18n="btn_gumroad">Gumroad Store</span>
+                            </button>
+                            <button class="btn btn-sm btn-pill social-btn-discord" id="openDiscordBtn" data-tip="Join Discord community & bug reports" data-i18n-tip="tip_discord">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+                                <span data-i18n="btn_discord">Join Discord</span>
+                            </button>
+                        </div>
+                        <button class="btn btn-sm btn-pill" id="reportBugQuickBtn" style="width:100%; margin-top:7px;" data-tip="Send a bug report directly to Andromeda Studio Discord support forum">
+                            <span>Report Bug / Suggestion to Discord</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Global Footer + Essential Global AE Utilities (Organize Project, Precomp Each, Individual Null) -->
+        <footer class="footer-bar">
+            <div class="footer-left">
+                <button class="btn btn-sm btn-pill" id="footerImportBtn" data-tip="Import comp, layers, text, PNGs, videos & 3D models from AE" data-i18n-tip="tip_footer_import">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
+                    <span data-i18n="btn_import_ae">Import AE</span>
+                </button>
+                <button class="icon-btn" id="footerRestoreBtn" data-tip="Restore AE layers to original pre-modified state" data-i18n-tip="tip_footer_restore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"></path><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path></svg></button>
+                <button class="icon-btn danger" id="footerCleanBtn" data-tip="Remove Proton camera rigs in AE" data-i18n-tip="tip_footer_clean"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg></button>
+
+                <span class="footer-divider" aria-hidden="true"></span>
+
+                <div class="footer-quick-tools">
+                    <button class="icon-btn" id="aeOrganizeProjBtn" data-tip="Auto-organize AE Project into folders (01..06)" data-i18n-tip="tip_footer_organize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg></button>
+                    <button class="icon-btn" id="aePrecompEachBtn" data-tip="Precompose each selected layer individually in AE" data-i18n-tip="tip_footer_precomp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="14" height="14" rx="2"></rect><path d="M9 21h10a2 2 0 0 0 2-2V9"></path></svg></button>
+                    <button class="icon-btn" id="aeNullPerLayerBtn" data-tip="Create an individual controller Null for each selected layer in AE" data-i18n-tip="tip_footer_null"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="5" width="14" height="14" rx="2" stroke-dasharray="3 2"></rect><circle cx="12" cy="12" r="2"></circle></svg></button>
+                </div>
+            </div>
+            <button class="btn btn-primary btn-pill" id="applyAeBtn" data-i18n="btn_apply_ae" data-tip="Apply cameras, groups & 3D layers to After Effects (1 Undo)" data-i18n-tip="tip_footer_apply">Apply to AE</button>
+        </footer>
+    </main>
+</div>
+
+
+<!-- Welcome overlay hidden in web demo mode -->
+<div class="welcome-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" style="display:none !important;">
+    <div class="welcome-modal">
+        <div class="welcome-logo-wrap">
+            <img src="assets/andromeda-logo.svg" alt="Andromeda Studio" />
+        </div>
+        <div class="welcome-title" data-i18n="wlc_title">Welcome to Proton</div>
+        <div class="welcome-credits" data-i18n="wlc_credits">Created by Andromeda Studio • v1.0</div>
+        <p class="welcome-desc" data-i18n="wlc_thanks">Thank you for supporting Andromeda Studio! Activate your Gumroad API Key to unlock Proton and choose whether to sign in with Discord.</p>
+
+        <!-- Mandatory Step 1: Gumroad License Key -->
+        <div class="welcome-license-box" id="welcomeLicenseBox">
+            <div class="welcome-box-head" style="justify-content:space-between;">
+                <span class="welcome-box-title" data-i18n="wlc_lic_title">1. Gumroad API Key</span>
+                <span class="license-status-tag" id="welcomeLicTag" data-i18n="wlc_lic_required">Required</span>
+            </div>
+            <div class="license-input-row" style="margin-bottom:7px;">
+                <input type="text" id="welcomeLicenseInput" class="license-key-field" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" autocomplete="off" spellcheck="false" />
+                <button class="btn btn-sm btn-primary btn-pill" id="welcomeVerifyKeyBtn" data-tip="Verify your Gumroad API Key to unlock Proton" data-i18n-tip="tip_verify_license" data-i18n="btn_verify_license">Verify Key</button>
+            </div>
+            <div class="license-feedback-msg" id="welcomeLicenseMsg"></div>
+            <button class="btn btn-sm btn-pill social-btn-gumroad" style="width:100%;" id="welcomeGetKeyBtn" data-tip="Open Gumroad Library to copy your API Key" data-i18n-tip="tip_get_api_key" data-i18n="btn_get_api_key">Get API Key</button>
+        </div>
+
+        <!-- Step 2: Account Choice (Discord Recommended vs Local Mode) -->
+        <div class="welcome-discord-box">
+            <div class="welcome-box-head">
+                <span class="rec-badge" data-i18n="badge_recommended">Recommended</span>
+                <span class="welcome-box-title" data-i18n="wlc_cloud_title">2. Discord Account &amp; Cloud Sync</span>
+            </div>
+            <p class="welcome-discord-text" data-i18n="wlc_discord_msg">Sign in with Discord to sync your settings, presets &amp; licenses across devices and Andromeda Studio plugins. Join our server to share feedback and report bugs.</p>
+            <div class="welcome-btn-stack">
+                <button class="btn btn-pill social-btn-discord welcome-enter-btn" id="welcomeLoginDiscordBtn" data-tip="Sign in with Discord to sync settings, presets & role" data-i18n-tip="tip_discord_login">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+                    <span data-i18n="btn_login_discord">Continue with Discord</span>
+                </button>
+                <button class="btn btn-sm btn-pill" style="width:100%;" id="welcomeDiscordBtn" data-tip="Join Discord community & bug reports" data-i18n-tip="tip_discord">
+                    <span data-i18n="btn_discord_community">Join Discord Server (Community &amp; Bugs)</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="welcome-actions">
+            <button class="btn btn-sm btn-pill welcome-guest-btn" id="welcomeEnterBtn" data-tip="Enter Proton without Discord (requires verified Gumroad key)" data-i18n-tip="tip_enter_guest" data-i18n="wlc_guest">Continue without Discord (Local Mode)</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="andromeda-tooltip" id="andromedaTooltip"></div>
+
+<script src="CSInterface.js"></script>
+<script src="i18n.js"></script>
+<script src="gifEncoder.js"></script>
+<script src="curveEditor.js"></script>
+<script src="presets.js"></script>
+<script src="config.js"></script>
+<script src="cloudSync.js"></script>
+<script src="engine3d.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--color-midnight-canvas);
+  color: var(--color-frost-glow);
+  font-family: var(--font-sans);
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
+}
+
+button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+svg {
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-periwinkle);
+  outline-offset: 2px;
+}
+
+/* Coolvetica Display Heading with subtle specular top-down gradient */
+.font-editorial,
+.heading-skywash {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+  background: var(--gradient-ice-highlight);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+/* Quantix Periwinkle Ambient Illumination with subtle organic drift */
+@keyframes ambientBreath {
+  0%, 100% {
+    opacity: 0.9;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, 12px, 0) scale(1.04);
+  }
+}
+
+.quantix-ambient-glow {
+  background:
+    radial-gradient(760px 440px at 50% -6%, rgba(145, 152, 238, 0.22) 0%, rgba(108, 99, 255, 0.08) 42%, transparent 72%),
+    radial-gradient(520px 360px at 15% 28%, rgba(114, 122, 212, 0.08) 0%, transparent 70%),
+    radial-gradient(520px 360px at 85% 32%, rgba(108, 99, 255, 0.07) 0%, transparent 70%);
+  animation: ambientBreath 14s ease-in-out infinite;
+}
+
+/* Apple iOS Liquid Glass Floating Navigation Dock */
+.ios-glass-dock {
+  background: rgba(18, 19, 27, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.09),
+    0 20px 50px -12px rgba(0, 0, 0, 0.78),
+    0 0 24px rgba(145, 152, 238, 0.08);
+  backdrop-filter: blur(34px) saturate(195%);
+  -webkit-backdrop-filter: blur(34px) saturate(195%);
+}
+
+.ios-glass-dock-scrolled {
+  background: rgba(13, 14, 21, 0.8);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.11),
+    0 24px 60px -10px rgba(0, 0, 0, 0.88),
+    0 0 28px rgba(108, 99, 255, 0.12);
+}
+
+/* Quantix Active Sidebar Pill (matching the luminous horizontal fade + right bar) */
+.quantix-nav-active {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(162, 168, 240, 0.14) 55%,
+    rgba(255, 255, 255, 0.09) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 8px 20px -8px rgba(0, 0, 0, 0.65);
+}
+
+/* Quantix + iOS Liquid Glass Surfaces */
+.glass-card {
+  background: var(--surface-frosted-glass);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-feature-card);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+}
+
+.deep-glass-card {
+  background: var(--surface-deep-glass);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-deep-modal);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+}
+
+.ios-popover {
+  background: rgba(18, 19, 26, 0.86);
+  border-radius: 18px;
+  box-shadow: var(--shadow-ios-popover);
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+}
+
+/* Apple iOS Tactile Pill Buttons */
+.btn-pill-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 9px 18px;
+  background: var(--surface-ghost-btn);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), var(--shadow-hairline);
+  color: var(--color-pure-white);
+  font-size: 13.5px;
+  font-weight: 500;
+  backdrop-filter: blur(16px);
+  transition: background-color 180ms ease, box-shadow 180ms ease, transform 120ms ease;
+}
+
+.btn-pill-ghost:hover {
+  background: var(--surface-ghost-btn-hover);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), var(--shadow-hairline-focus);
+}
+
+.btn-pill-ghost:active {
+  transform: scale(0.96);
+}
+
+.btn-pill-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 9px 18px;
+  background: rgba(255, 255, 255, 0.02);
+  box-shadow: var(--shadow-hairline);
+  color: var(--color-moon-mist);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background-color 180ms ease, color 180ms ease, transform 120ms ease;
+}
+
+.btn-pill-outline:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--color-pure-white);
+}
+
+.btn-pill-outline:active {
+  transform: scale(0.96);
+}
+
+/* Primary Action CTA (iOS Squircle / Pill with specular top edge) */
+.btn-violet-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  padding: 11px 22px;
+  background: linear-gradient(180deg, #7c74ff 0%, #5b52eb 100%);
+  color: var(--color-pure-white);
+  font-size: 13.5px;
+  font-weight: 500;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 10px 26px -6px rgba(108, 99, 255, 0.55);
+  transition: filter 160ms ease, transform 120ms ease, box-shadow 180ms ease;
+}
+
+.btn-violet-cta:hover {
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 14px 32px -6px rgba(108, 99, 255, 0.68);
+}
+
+.btn-violet-cta:active {
+  transform: scale(0.96);
+}
+
+/* iOS Glass Input */
+.glass-input {
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-pure-white);
+  box-shadow: var(--shadow-hairline);
+  border: 0;
+  transition: box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.glass-input::placeholder {
+  color: rgba(184, 190, 206, 0.45);
+}
+
+.glass-input:focus {
+  outline: none;
+  box-shadow: var(--shadow-hairline-focus);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* Subtle Liquid Glass Tag (monochrome frost, zero generic green/neon) */
+.glass-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 4px 11px;
+  background: rgba(255, 255, 255, 0.055);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), var(--shadow-hairline);
+  color: var(--color-moon-mist);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.icon-tile {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  color: var(--color-frost-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Specular fading section divider */
+.specular-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 20%,
+    rgba(159, 164, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0.1) 80%,
+    transparent 100%
+  );
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
