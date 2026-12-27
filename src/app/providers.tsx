@@ -98,7 +98,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
           provider: 'discord',
           options: {
             redirectTo,
-            scopes: 'identify email guilds',
+            scopes: 'identify email guilds guilds.members.read',
           },
         });
       },

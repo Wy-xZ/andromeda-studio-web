@@ -5,7 +5,8 @@ export const supabase = createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_AN
   auth: {
     persistSession: true,
     autoRefreshToken: true,
-    detectSessionInUrl: true,
+    // Handled explicitly once inside AuthCallbackPage so PKCE code_verifier is never consumed twice
+    detectSessionInUrl: false,
     flowType: 'pkce',
   },
 });
