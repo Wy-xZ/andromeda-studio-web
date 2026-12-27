@@ -23,8 +23,8 @@ export const docSections: DocSection[] = [
       {
         heading: { en: '1. Download .zxp', es: '1. Descarga el .zxp' },
         body: {
-          en: 'Get `Proton_v1.0.zxp` from Gumroad Library or `/account`.',
-          es: 'Descarga `Proton_v1.0.zxp` desde Gumroad Library o `/account`.',
+          en: 'Get `Proton_v1.0.zxp` from your Gumroad Library.',
+          es: 'Descarga `Proton_v1.0.zxp` desde tu biblioteca de Gumroad.',
         },
       },
       {

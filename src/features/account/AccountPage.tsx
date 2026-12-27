@@ -25,7 +25,6 @@ import {
   fetchMyLicenseSeats,
   fetchPluginRelease,
   fetchUserConfig,
-  requestDownloadUrl,
   saveCloudPresets,
   submitWebBugReport,
   unlinkDevice,
@@ -139,11 +138,6 @@ export function AccountPage() {
       void qc.invalidateQueries({ queryKey: ['my-bug-reports', user?.id] });
     },
   });
-
-  const handleDownloadLatest = async () => {
-    const url = await requestDownloadUrl('proton');
-    window.open(url, '_blank', 'noopener,noreferrer');
-  };
 
   const handleDeletePreset = async (presetId: string) => {
     if (!user) return;
@@ -320,7 +314,12 @@ export function AccountPage() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <section className="lg:col-span-7 deep-glass-card p-7 space-y-5">
                   <div className="flex items-center justify-between gap-2">
-                    <h2 className="font-display text-3xl text-white">Proton</h2>
+                    <div className="flex items-center gap-2.5">
+                      <h2 className="font-display text-3xl text-white">Proton</h2>
+                      <span className="glass-badge font-mono text-[11px]">
+                        v{release?.latest_version ?? '1.0'}
+                      </span>
+                    </div>
                     {maskedKey && (
                       <span className="glass-badge font-mono text-[11px]">{maskedKey}</span>
                     )}
@@ -335,22 +334,26 @@ export function AccountPage() {
                   </p>
 
                   <div className="flex flex-wrap items-center gap-3 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => void handleDownloadLatest()}
-                      className="btn-violet-cta"
-                    >
-                      <Download className="w-4 h-4" />
-                      {t('account.downloadLatest', { version: release?.latest_version ?? '1.0' })}
-                    </button>
                     <a
                       href={env.VITE_GUMROAD_LIBRARY_URL}
                       target="_blank"
                       rel="noreferrer"
-                      className="btn-pill-outline !text-[12.5px]"
+                      className="btn-violet-cta"
                     >
-                      Gumroad Library <ExternalLink className="w-3.5 h-3.5" />
+                      {isEs ? 'Abrir en Gumroad Library' : 'Open Gumroad Library'}
+                      <ExternalLink className="w-4 h-4" />
                     </a>
+                    {!protonLicense?.key && (
+                      <a
+                        href={env.VITE_GUMROAD_STORE_URL}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn-pill-outline !text-[12.5px]"
+                      >
+                        {isEs ? 'Tienda Gumroad' : 'Gumroad Store'}
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    )}
                   </div>
                 </section>
 

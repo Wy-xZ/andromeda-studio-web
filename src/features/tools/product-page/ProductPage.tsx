@@ -147,7 +147,7 @@ export function ProductPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {[
-                ['1.', isEs ? 'Descarga el .zxp' : 'Download .zxp', isEs ? 'Desde Gumroad o /account.' : 'From Gumroad or /account.'],
+                ['1.', isEs ? 'Descarga el .zxp' : 'Download .zxp', isEs ? 'Desde tu biblioteca de Gumroad.' : 'From your Gumroad Library.'],
                 ['2.', isEs ? 'Arrastra al instalador' : 'Drop into ZXP Installer', 'ZXPInstaller / Anastasiy’s.'],
                 ['3.', isEs ? 'Abre en After Effects' : 'Open in After Effects', 'Window → Extensions → Proton.'],
               ].map(([num, title, desc]) => (
